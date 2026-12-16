@@ -1,0 +1,66 @@
+name: Release
+
+# A tag v<version> on main whose version is clientVersion in source/exponentialcms/transport.d becomes a GitHub
+# release with the source archive. DUB takes the version from the tag, and code.dlang.org lists every tag by itself
+# once the package is registered (OWNER-CHECKLIST.md). A published version is never changed or replaced; the next
+# fix is the next version (the last position counts on: 0.0.9, 0.0.10).
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'The existing tag v<version> to release'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.tag || github.ref }}
+      - name: The tag being released
+        run: |
+          echo "TAG=${{ github.event.inputs.tag || github.ref_name }}" >> "$GITHUB_ENV"
+          echo "VERSION=$(sed -n 's/^enum string clientVersion = "\(.*\)";$/\1/p' source/exponentialcms/transport.d | head -1)" >> "$GITHUB_ENV"
+      - name: The tag is on main and is the version of the code and the changelog
+        run: |
+          if [ -z "$VERSION" ] || [ "$TAG" != "v$VERSION" ]; then echo "::error::the tag $TAG is not v$VERSION"; exit 1; fi
+          grep -q "^## $VERSION\$" CHANGELOG.md || { echo "::error::CHANGELOG.md has no ## $VERSION"; exit 1; }
+          git fetch --quiet origin main
+          git merge-base --is-ancestor "$(git rev-parse HEAD)" origin/main || { echo "::error::the tag is not on main"; exit 1; }
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - name: The tag builds
+        run: dub build
+      - name: The source archive
+        run: |
+          git archive --format=tar.gz --prefix="exponentialcms-client-d-$VERSION/" -o "exponentialcms-client-d-$VERSION.tar.gz" "$TAG"
+          echo "COMMIT=$(git rev-list -n 1 "$TAG")" >> "$GITHUB_ENV"
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 && { echo "the release exists"; exit 0; }
+          notes=$(awk "/^## $VERSION\$/{f=1;next} /^## /{f=0} f" CHANGELOG.md)
+          notes="$notes
+
+          From code.dlang.org (once registered):
+
+          \`\`\`sh
+          dub add exponentialcms-client@$VERSION
+          \`\`\`
+
+          Straight from this repository, in \`dub.json\`:
+
+          \`\`\`json
+          \"exponentialcms-client\": { \"repository\": \"git+https://github.com/${{ github.repository }}.git\", \"version\": \"$COMMIT\" }
+          \`\`\`"
+          gh release create "$TAG" --title "$TAG" --notes "$notes" "exponentialcms-client-d-$VERSION.tar.gz"

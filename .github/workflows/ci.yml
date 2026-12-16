@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # The contract in schema/ is valid OpenAPI 3.1 and the generated code is what it generates.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openapi-spec-validator==0.7.2
+      - run: python3 scripts/validate.py
+      - run: scripts/generate.sh
+      - name: The generated client is current
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then git status --short | head -40; git diff | head -200; echo "::error::run scripts/generate.sh and commit the result"; exit 1; fi
+
+  # DMD and LDC on Linux and Windows, LDC on macOS, against the mock of the API.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, dc: dmd-latest }
+          - { os: ubuntu-latest, dc: ldc-latest }
+          - { os: macos-latest, dc: ldc-latest }
+          - { os: windows-latest, dc: dmd-latest }
+          - { os: windows-latest, dc: ldc-latest }
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ${{ matrix.dc }}
+      - name: The mock of the API
+        run: |
+          python tests/mock_server.py mock-port.txt > mock.log 2>&1 &
+          for _ in $(seq 1 120); do [ -s mock-port.txt ] && break; sleep 0.5; done
+          [ -s mock-port.txt ] || { cat mock.log; echo "::error::the mock did not start"; exit 1; }
+          echo "EXPONENTIAL_MOCK_URL=http://127.0.0.1:$(cat mock-port.txt)" >> "$GITHUB_ENV"
+      - run: dub test
+      - run: dub build
+      - name: The example against the mock
+        run: dub run --single examples/children.d -- "$EXPONENTIAL_MOCK_URL/api/content/v1" 2 eng-GB | tee children.txt && test "$(grep -c '(article)' children.txt)" -eq 4
+      - name: The log of the mock
+        if: always()
+        run: cat mock.log || true
+
+  # A project takes the client as its users do: a DUB dependency on this repository at this commit.
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+      - working-directory: tests/consumer
+        run: |
+          sed -i "s/COMMIT/${{ github.event.pull_request.head.sha || github.sha }}/" dub.json
+          cat dub.json
+          dub run

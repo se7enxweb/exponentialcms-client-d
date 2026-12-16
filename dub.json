@@ -1,0 +1,35 @@
+{
+    "name": "exponentialcms-client",
+    "description": "Client of the Exponential CMS content REST API, generated from the kernel's headless contract (OpenAPI 3.1)",
+    "authors": [
+        "7x (se7enx.com)",
+        "Exponential Foundation"
+    ],
+    "copyright": "Copyright (c) 2026 7x (se7enx.com); Copyright (C) Exponential Foundation and 7x",
+    "license": "MIT OR LGPL-2.1-or-later OR GPL-2.0-or-later",
+    "homepage": "https://github.com/se7enxweb/exponentialcms-client-d",
+    "targetType": "library",
+    "sourcePaths": [
+        "source"
+    ],
+    "importPaths": [
+        "source"
+    ],
+    "configurations": [
+        {
+            "name": "library"
+        },
+        {
+            "name": "unittest",
+            "sourcePaths": [
+                "tests"
+            ],
+            "stringImportPaths": [
+                "tests/fixtures"
+            ],
+            "excludedSourceFiles": [
+                "tests/consumer/**"
+            ]
+        }
+    ]
+}

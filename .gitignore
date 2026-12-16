@@ -1,0 +1,15 @@
+.dub/
+dub.selections.json
+/exponentialcms-client-test-*
+/exponentialcms-client-test-unittest*
+*.a
+*.lib
+*.o
+*.obj
+*.exe
+/examples/children
+/tests/consumer/consumer
+/tests/consumer/.dub/
+mock-port.txt
+mock.log
+children.txt

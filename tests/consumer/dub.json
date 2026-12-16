@@ -1,0 +1,11 @@
+{
+    "name": "consumer",
+    "description": "A project that takes the client as its users do: from the repository, at a commit",
+    "targetType": "executable",
+    "dependencies": {
+        "exponentialcms-client": {
+            "repository": "git+https://github.com/se7enxweb/exponentialcms-client-d.git",
+            "version": "COMMIT"
+        }
+    }
+}
