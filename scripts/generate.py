@@ -123,7 +123,14 @@ class Contract:
         for value in values:
             if not isinstance(value, str):
                 fail(f"{where}: the enum value {value!r} is not a string")
-            member = ident(value, where)
+            # a value that is not a D name (on-demand) is written in camel case (onDemand)
+            name = value
+            if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", value):
+                parts = re.findall(r"[A-Za-z0-9]+", value)
+                name = (parts[0] + "".join(p[:1].upper() + p[1:] for p in parts[1:])) if parts else ""
+                if not name or not name[0].isalpha():
+                    name = "v" + name
+            member = ident(name, where)
             if open_ and member == "unknown_":
                 fail(f"{where}: the enum value unknown collides with the member for values this client does not know")
             members.append((member, value))
