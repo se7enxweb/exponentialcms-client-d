@@ -4,7 +4,7 @@ code.dlang.org (the DUB registry) has no upload and no API key: it reads the pac
 the repository is registered, every tag `v<version>` becomes a version of the package by itself, within about half an
 hour. The name `exponentialcms-client` was free on code.dlang.org on 2026-12-16.
 
-**State (2026-12-16): waiting for the owner.** 0.0.1 is a GitHub release (tag `v0.0.1`); the package is not
+**State (2026-12-17): waiting for the owner.** 0.0.1 and 0.0.2 are GitHub releases (tags `v0.0.1`, `v0.0.2`); the package is not
 registered yet. Until it is, projects take the client straight from this repository (README, Install).
 
 ## 1. The account

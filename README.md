@@ -73,6 +73,12 @@ void main()
   a struct of `Nullable`s (`ListChildrenParams`, `SearchParams` ..., left out for none): `limit`, `offset`,
   `cursor`, `sort`, `order`, `lang`, `imageAliases`, `ifNoneMatch` ... A name that is a D keyword gets a trailing
   underscore (`class_`, `version_`, `alias_`).
+- GET, POST and DELETE alike (`editorialDraftsCreate`, `editorialDraftsPublish`, `editorialLockAcquire`,
+  `mediaUploadSign`, `accessCheck` ...): a request body is a `<Operation>Body` of `Nullable`s, sent as JSON without
+  the null ones: the `payload` argument when the operation needs one, else `payload` in the parameter struct. A list
+  parameter is an array, sent comma separated.
+- `client.resolve("/about/company")` sends the alias as `urlAlias` and as the deprecated `path`: a kernel before the
+  6.0.15 contract knows only `path`, a current one takes `urlAlias` when both are sent.
 - A method gives a `Response!T`: `value` (a struct of `exponentialcms.models`) and `meta` (the status, `ETag`,
   `X-Exponential-Schema`, `X-Exponential-Cache-Tags`, `X-Request-Id`, `X-RateLimit-Remaining`, `Retry-After`).
 - `Options` holds the base URL, the language and image aliases every request reads unless it sets its own, the
@@ -226,7 +232,7 @@ The same contract, generated for other platforms. The contract itself is describ
 
 ## Versions
 
-The first version is 0.0.1 (`clientVersion` in `source/exponentialcms/transport.d`; DUB takes it from the tag). A
+The first version was 0.0.1; the current one is `clientVersion` in `source/exponentialcms/transport.d` (DUB takes it from the tag). A
 version is a tag `v<version>` on `main` with a GitHub release; a published version is never changed or replaced.
 
 ## Licensing

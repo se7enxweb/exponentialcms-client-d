@@ -15,7 +15,7 @@ import exponentialcms.errors;
 import exponentialcms.models : Problem, contractSchemaHash = schemaHash;
 
 /// The version of this client.
-enum string clientVersion = "0.0.1";
+enum string clientVersion = "0.0.2";
 
 /// The `User-Agent` of every request unless `Options.userAgent` sets another.
 enum string defaultUserAgent = "exponentialcms-client-d/" ~ clientVersion;
@@ -136,6 +136,10 @@ struct Request
     Pair[] query;
     /// `If-None-Match`.
     Nullable!string ifNoneMatch;
+    /// "GET", "POST", "PUT", "PATCH" or "DELETE".
+    string method = "GET";
+    /// The request body, JSON; null sends none.
+    Nullable!string payload;
     /// The operation takes `lang`: the client's language is added when the request sets none.
     bool acceptsLanguage;
     /// The operation takes `imageAliases`: the client's image aliases are added when the request sets none.
@@ -195,10 +199,41 @@ final class Transport
     /// Sends a request and reads its answer as a `T`.
     Response!T execute(T)(Request request)
     {
-        import std.net.curl : CurlException, HTTP;
+        import std.net.curl : CurlException, CurlOption, HTTP;
 
         auto http = HTTP(url(request));
         http.method = HTTP.Method.get;
+        if (request.method != "GET")
+        {
+            if (!request.payload.isNull)
+            {
+                // the body is not copied by curl: request.payload outlives perform()
+                http.setPostData(request.payload.get, "application/json");
+            }
+            else
+            {
+                static immutable char[1] none = "\0";
+                http.handle.set(CurlOption.postfields, cast(void*) none.ptr);
+                http.handle.set(CurlOption.postfieldsize, 0L);
+            }
+            switch (request.method)
+            {
+            case "PATCH":
+                http.method = HTTP.Method.patch;
+                break;
+            case "DELETE":
+                http.method = HTTP.Method.del;
+                break;
+            case "PUT":
+                // a PUT with the body of a POST: curl sends the method by name
+                http.method = HTTP.Method.post;
+                http.handle.set(CurlOption.customrequest, "PUT");
+                break;
+            default:
+                http.method = HTTP.Method.post;
+                break;
+            }
+        }
         http.setUserAgent(options.userAgent);
         http.addRequestHeader("Accept", "application/json, application/problem+json");
         if (!request.ifNoneMatch.isNull)
@@ -265,6 +300,19 @@ final class Transport
         }
         throw statusException(request.operation, meta.status, problem, text, meta);
     }
+}
+
+/// The values of a list parameter, comma separated (style form, explode false).
+string joinList(T)(const T[] values)
+{
+    Appender!string out_;
+    foreach (i, value; values)
+    {
+        if (i)
+            out_.put(',');
+        out_.put(value.to!string);
+    }
+    return out_.data;
 }
 
 /// The base URL without trailing slashes; throws `ConfigurationException` when it is not an http or https address

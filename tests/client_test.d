@@ -117,7 +117,8 @@ unittest
     if (!haveMock)
         return;
     auto client = mockClient(Options.init);
-    assert(client.resolvePath("/about/company").value.classIdentifier == "article");
+    // the alias as urlAlias and as path (the mock wants both)
+    assert(client.resolve("/about/company").value.classIdentifier == "article");
 
     SearchParams params;
     params.parentLocationId = 2;
@@ -126,6 +127,31 @@ unittest
 
     auto document = client.getOpenApiDocument().value;
     assert(document["openapi"].str == "3.1.0");
+}
+
+@("a POST with a JSON body, a POST without one, and a list parameter")
+unittest
+{
+    if (!haveMock)
+        return;
+    auto client = mockClient(Options.init);
+
+    EditorialDraftsCreateParams params;
+    EditorialDraftsCreateBody payload;
+    payload.fromVersion = 3;
+    payload.language = "eng-GB";
+    params.payload = payload;
+    auto draft = client.editorialDraftsCreate(57, params).value;
+    assert(draft.version_ == 4);
+    assert(draft.status == EditorialVersionStatus.draft);
+
+    assert(client.editorialDraftsPublish(57, 4).value.status == EditorialScheduleResultStatus.published);
+
+    // a list, comma separated, and a 403 problem
+    auto forbidden = collectException!ForbiddenException(client.accessCheck(["content/read", "content/edit"]));
+    assert(forbidden !is null);
+    assert(forbidden.status == 403);
+    assert(forbidden.problem.get.code == ProblemCode.forbidden);
 }
 
 @("an error answer gives its problem details")

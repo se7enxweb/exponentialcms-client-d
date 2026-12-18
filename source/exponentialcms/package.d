@@ -29,6 +29,17 @@ import std.typecons : Nullable;
 import exponentialcms.decode : decodeAs;
 
 /++
+ + Resolves a URL alias (`/about/company`) to its content. The alias is sent as `urlAlias` and as the deprecated
+ + `path`: a kernel before the 6.0.15 contract knows only `path`, a current one takes `urlAlias` when both are sent.
+ +/
+Response!Content resolve(Client client, string urlAlias, ResolvePathParams params = ResolvePathParams.init)
+{
+    params.urlAlias = urlAlias;
+    params.path = urlAlias;
+    return client.resolvePath(params);
+}
+
+/++
  + Reads the field `name` of a content as a value type of the contract (`Image`, `RichText`, `Price`,
  + `ContentReference[]` ...) or any other type `decodeAs` reads (`string`, `long`, `string[]` ...); null when the
  + content has no such field or it is null. Throws `DecodeException` when the field is not a `T`.
