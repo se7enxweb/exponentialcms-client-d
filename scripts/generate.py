@@ -390,7 +390,7 @@ def render_models(contract):
     out.append("")
     out.append("import std.json : JSONValue;")
     out.append("import std.typecons : Nullable;")
-    out.append("import exponentialcms.decode : field;")
+    out.append("import exponentialcms.decode : decodeField = field;")
     out.append("")
     out.append("/// The schema hash of the contract this client was generated from.")
     out.append(f"enum string schemaHash = {dstring(contract.hash)};")
@@ -414,7 +414,7 @@ def render_models(contract):
             out.append("    {")
             out.append(f"        {name} value;")
             for f in data["fields"]:
-                out.append(f"        value.{f['name']} = field!({f['d']})(json, {dstring(f['json'])}, where);")
+                out.append(f"        value.{f['name']} = decodeField!({f['d']})(json, {dstring(f['json'])}, where);")
             out.append("        return value;")
             out.append("    }")
             out.append("}")
