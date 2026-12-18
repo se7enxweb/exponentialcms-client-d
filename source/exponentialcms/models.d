@@ -14,7 +14,7 @@ module exponentialcms.models;
 
 import std.json : JSONValue;
 import std.typecons : Nullable;
-import exponentialcms.decode : field;
+import exponentialcms.decode : decodeField = field;
 
 /// The schema hash of the contract this client was generated from.
 enum string schemaHash = "32822b8b68a6";
@@ -28,8 +28,8 @@ struct AccessCapabilities
     static AccessCapabilities fromJson(JSONValue json, string where = "AccessCapabilities")
     {
         AccessCapabilities value;
-        value.signedIn = field!(bool)(json, "signedIn", where);
-        value.nodes = field!(AccessNode[])(json, "nodes", where);
+        value.signedIn = decodeField!(bool)(json, "signedIn", where);
+        value.nodes = decodeField!(AccessNode[])(json, "nodes", where);
         return value;
     }
 }
@@ -42,7 +42,7 @@ struct AccessChecks
     static AccessChecks fromJson(JSONValue json, string where = "AccessChecks")
     {
         AccessChecks value;
-        value.items = field!(AccessResult[])(json, "items", where);
+        value.items = decodeField!(AccessResult[])(json, "items", where);
         return value;
     }
 }
@@ -73,19 +73,19 @@ struct AccessNode
     static AccessNode fromJson(JSONValue json, string where = "AccessNode")
     {
         AccessNode value;
-        value.nodeId = field!(long)(json, "nodeId", where);
-        value.read = field!(bool)(json, "read", where);
-        value.edit = field!(bool)(json, "edit", where);
-        value.remove = field!(bool)(json, "remove", where);
-        value.hide = field!(bool)(json, "hide", where);
-        value.move = field!(bool)(json, "move", where);
-        value.addLocation = field!(bool)(json, "addLocation", where);
-        value.removeLocation = field!(bool)(json, "removeLocation", where);
-        value.create = field!(bool)(json, "create", where);
-        value.createClasses = field!(string[])(json, "createClasses", where);
-        value.editLanguages = field!(string[])(json, "editLanguages", where);
-        value.createLanguages = field!(string[])(json, "createLanguages", where);
-        value.diff = field!(bool)(json, "diff", where);
+        value.nodeId = decodeField!(long)(json, "nodeId", where);
+        value.read = decodeField!(bool)(json, "read", where);
+        value.edit = decodeField!(bool)(json, "edit", where);
+        value.remove = decodeField!(bool)(json, "remove", where);
+        value.hide = decodeField!(bool)(json, "hide", where);
+        value.move = decodeField!(bool)(json, "move", where);
+        value.addLocation = decodeField!(bool)(json, "addLocation", where);
+        value.removeLocation = decodeField!(bool)(json, "removeLocation", where);
+        value.create = decodeField!(bool)(json, "create", where);
+        value.createClasses = decodeField!(string[])(json, "createClasses", where);
+        value.editLanguages = decodeField!(string[])(json, "editLanguages", where);
+        value.createLanguages = decodeField!(string[])(json, "createLanguages", where);
+        value.diff = decodeField!(bool)(json, "diff", where);
         return value;
     }
 }
@@ -101,9 +101,9 @@ struct AccessResult
     static AccessResult fromJson(JSONValue json, string where = "AccessResult")
     {
         AccessResult value;
-        value.module_ = field!(string)(json, "module", where);
-        value.function_ = field!(string)(json, "function", where);
-        value.access = field!(AccessResultAccess)(json, "access", where);
+        value.module_ = decodeField!(string)(json, "module", where);
+        value.function_ = decodeField!(string)(json, "function", where);
+        value.access = decodeField!(AccessResultAccess)(json, "access", where);
         return value;
     }
 }
@@ -127,7 +127,7 @@ struct Author
     static Author fromJson(JSONValue json, string where = "Author")
     {
         Author value;
-        value.name = field!(Nullable!(string))(json, "name", where);
+        value.name = decodeField!(Nullable!(string))(json, "name", where);
         return value;
     }
 }
@@ -148,12 +148,12 @@ struct BinaryFile
     static BinaryFile fromJson(JSONValue json, string where = "BinaryFile")
     {
         BinaryFile value;
-        value.fileName = field!(Nullable!(string))(json, "fileName", where);
-        value.mimeType = field!(Nullable!(string))(json, "mimeType", where);
-        value.size = field!(Nullable!(long))(json, "size", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.storedName = field!(Nullable!(string))(json, "storedName", where);
-        value.path = field!(Nullable!(string))(json, "path", where);
+        value.fileName = decodeField!(Nullable!(string))(json, "fileName", where);
+        value.mimeType = decodeField!(Nullable!(string))(json, "mimeType", where);
+        value.size = decodeField!(Nullable!(long))(json, "size", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.storedName = decodeField!(Nullable!(string))(json, "storedName", where);
+        value.path = decodeField!(Nullable!(string))(json, "path", where);
         return value;
     }
 }
@@ -188,23 +188,23 @@ struct Content
     static Content fromJson(JSONValue json, string where = "Content")
     {
         Content value;
-        value.id = field!(long)(json, "id", where);
-        value.remoteId = field!(string)(json, "remoteId", where);
-        value.classIdentifier = field!(string)(json, "classIdentifier", where);
-        value.className = field!(string)(json, "className", where);
-        value.name = field!(string)(json, "name", where);
-        value.language = field!(string)(json, "language", where);
-        value.languages = field!(string[])(json, "languages", where);
-        value.mainLanguage = field!(string)(json, "mainLanguage", where);
-        value.published = field!(Nullable!(string))(json, "published", where);
-        value.modified = field!(Nullable!(string))(json, "modified", where);
-        value.ownerId = field!(Nullable!(long))(json, "ownerId", where);
-        value.sectionId = field!(Nullable!(long))(json, "sectionId", where);
-        value.mainLocationId = field!(Nullable!(long))(json, "mainLocationId", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.location = field!(Nullable!(Location))(json, "location", where);
-        value.href = field!(string)(json, "href", where);
-        value.fields = field!(JSONValue)(json, "fields", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.remoteId = decodeField!(string)(json, "remoteId", where);
+        value.classIdentifier = decodeField!(string)(json, "classIdentifier", where);
+        value.className = decodeField!(string)(json, "className", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.languages = decodeField!(string[])(json, "languages", where);
+        value.mainLanguage = decodeField!(string)(json, "mainLanguage", where);
+        value.published = decodeField!(Nullable!(string))(json, "published", where);
+        value.modified = decodeField!(Nullable!(string))(json, "modified", where);
+        value.ownerId = decodeField!(Nullable!(long))(json, "ownerId", where);
+        value.sectionId = decodeField!(Nullable!(long))(json, "sectionId", where);
+        value.mainLocationId = decodeField!(Nullable!(long))(json, "mainLocationId", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.location = decodeField!(Nullable!(Location))(json, "location", where);
+        value.href = decodeField!(string)(json, "href", where);
+        value.fields = decodeField!(JSONValue)(json, "fields", where);
         return value;
     }
 }
@@ -239,23 +239,23 @@ struct ContentBase
     static ContentBase fromJson(JSONValue json, string where = "ContentBase")
     {
         ContentBase value;
-        value.id = field!(long)(json, "id", where);
-        value.remoteId = field!(string)(json, "remoteId", where);
-        value.classIdentifier = field!(string)(json, "classIdentifier", where);
-        value.className = field!(string)(json, "className", where);
-        value.name = field!(string)(json, "name", where);
-        value.language = field!(string)(json, "language", where);
-        value.languages = field!(string[])(json, "languages", where);
-        value.mainLanguage = field!(string)(json, "mainLanguage", where);
-        value.published = field!(Nullable!(string))(json, "published", where);
-        value.modified = field!(Nullable!(string))(json, "modified", where);
-        value.ownerId = field!(Nullable!(long))(json, "ownerId", where);
-        value.sectionId = field!(Nullable!(long))(json, "sectionId", where);
-        value.mainLocationId = field!(Nullable!(long))(json, "mainLocationId", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.location = field!(Nullable!(Location))(json, "location", where);
-        value.href = field!(string)(json, "href", where);
-        value.fields = field!(JSONValue)(json, "fields", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.remoteId = decodeField!(string)(json, "remoteId", where);
+        value.classIdentifier = decodeField!(string)(json, "classIdentifier", where);
+        value.className = decodeField!(string)(json, "className", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.languages = decodeField!(string[])(json, "languages", where);
+        value.mainLanguage = decodeField!(string)(json, "mainLanguage", where);
+        value.published = decodeField!(Nullable!(string))(json, "published", where);
+        value.modified = decodeField!(Nullable!(string))(json, "modified", where);
+        value.ownerId = decodeField!(Nullable!(long))(json, "ownerId", where);
+        value.sectionId = decodeField!(Nullable!(long))(json, "sectionId", where);
+        value.mainLocationId = decodeField!(Nullable!(long))(json, "mainLocationId", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.location = decodeField!(Nullable!(Location))(json, "location", where);
+        value.href = decodeField!(string)(json, "href", where);
+        value.fields = decodeField!(JSONValue)(json, "fields", where);
         return value;
     }
 }
@@ -276,14 +276,14 @@ struct ContentClass
     static ContentClass fromJson(JSONValue json, string where = "ContentClass")
     {
         ContentClass value;
-        value.identifier = field!(string)(json, "identifier", where);
-        value.name = field!(string)(json, "name", where);
-        value.description = field!(Nullable!(string))(json, "description", where);
-        value.schema = field!(string)(json, "schema", where);
-        value.graphqlType = field!(string)(json, "graphqlType", where);
-        value.container = field!(bool)(json, "container", where);
-        value.fields = field!(ContentClassField[])(json, "fields", where);
-        value.itemsHref = field!(string)(json, "itemsHref", where);
+        value.identifier = decodeField!(string)(json, "identifier", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.description = decodeField!(Nullable!(string))(json, "description", where);
+        value.schema = decodeField!(string)(json, "schema", where);
+        value.graphqlType = decodeField!(string)(json, "graphqlType", where);
+        value.container = decodeField!(bool)(json, "container", where);
+        value.fields = decodeField!(ContentClassField[])(json, "fields", where);
+        value.itemsHref = decodeField!(string)(json, "itemsHref", where);
         return value;
     }
 }
@@ -303,14 +303,14 @@ struct ContentClassField
     static ContentClassField fromJson(JSONValue json, string where = "ContentClassField")
     {
         ContentClassField value;
-        value.identifier = field!(string)(json, "identifier", where);
-        value.name = field!(string)(json, "name", where);
-        value.description = field!(Nullable!(string))(json, "description", where);
-        value.datatype = field!(string)(json, "datatype", where);
-        value.required = field!(bool)(json, "required", where);
-        value.translatable = field!(bool)(json, "translatable", where);
-        value.searchable = field!(bool)(json, "searchable", where);
-        value.options = field!(Nullable!(SelectionOption[]))(json, "options", where);
+        value.identifier = decodeField!(string)(json, "identifier", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.description = decodeField!(Nullable!(string))(json, "description", where);
+        value.datatype = decodeField!(string)(json, "datatype", where);
+        value.required = decodeField!(bool)(json, "required", where);
+        value.translatable = decodeField!(bool)(json, "translatable", where);
+        value.searchable = decodeField!(bool)(json, "searchable", where);
+        value.options = decodeField!(Nullable!(SelectionOption[]))(json, "options", where);
         return value;
     }
 }
@@ -324,8 +324,8 @@ struct ContentClassList
     static ContentClassList fromJson(JSONValue json, string where = "ContentClassList")
     {
         ContentClassList value;
-        value.items = field!(ContentClass[])(json, "items", where);
-        value.schemaHash = field!(string)(json, "schemaHash", where);
+        value.items = decodeField!(ContentClass[])(json, "items", where);
+        value.schemaHash = decodeField!(string)(json, "schemaHash", where);
         return value;
     }
 }
@@ -345,12 +345,12 @@ struct ContentPage
     static ContentPage fromJson(JSONValue json, string where = "ContentPage")
     {
         ContentPage value;
-        value.items = field!(Content[])(json, "items", where);
-        value.total = field!(long)(json, "total", where);
-        value.limit = field!(long)(json, "limit", where);
-        value.offset = field!(long)(json, "offset", where);
-        value.nextCursor = field!(Nullable!(string))(json, "nextCursor", where);
-        value.links = field!(PageLinks)(json, "links", where);
+        value.items = decodeField!(Content[])(json, "items", where);
+        value.total = decodeField!(long)(json, "total", where);
+        value.limit = decodeField!(long)(json, "limit", where);
+        value.offset = decodeField!(long)(json, "offset", where);
+        value.nextCursor = decodeField!(Nullable!(string))(json, "nextCursor", where);
+        value.links = decodeField!(PageLinks)(json, "links", where);
         return value;
     }
 }
@@ -370,13 +370,13 @@ struct ContentReference
     static ContentReference fromJson(JSONValue json, string where = "ContentReference")
     {
         ContentReference value;
-        value.id = field!(long)(json, "id", where);
-        value.remoteId = field!(string)(json, "remoteId", where);
-        value.classIdentifier = field!(string)(json, "classIdentifier", where);
-        value.name = field!(string)(json, "name", where);
-        value.mainLocationId = field!(Nullable!(long))(json, "mainLocationId", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.href = field!(string)(json, "href", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.remoteId = decodeField!(string)(json, "remoteId", where);
+        value.classIdentifier = decodeField!(string)(json, "classIdentifier", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.mainLocationId = decodeField!(Nullable!(long))(json, "mainLocationId", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.href = decodeField!(string)(json, "href", where);
         return value;
     }
 }
@@ -391,8 +391,8 @@ struct Country
     static Country fromJson(JSONValue json, string where = "Country")
     {
         Country value;
-        value.code = field!(string)(json, "code", where);
-        value.name = field!(Nullable!(string))(json, "name", where);
+        value.code = decodeField!(string)(json, "code", where);
+        value.name = decodeField!(Nullable!(string))(json, "name", where);
         return value;
     }
 }
@@ -408,9 +408,9 @@ struct CurrencyPrice
     static CurrencyPrice fromJson(JSONValue json, string where = "CurrencyPrice")
     {
         CurrencyPrice value;
-        value.currency = field!(string)(json, "currency", where);
-        value.value = field!(Nullable!(double))(json, "value", where);
-        value.type = field!(Nullable!(long))(json, "type", where);
+        value.currency = decodeField!(string)(json, "currency", where);
+        value.value = decodeField!(Nullable!(double))(json, "value", where);
+        value.type = decodeField!(Nullable!(long))(json, "type", where);
         return value;
     }
 }
@@ -432,11 +432,11 @@ struct EditorialCapabilities
     static EditorialCapabilities fromJson(JSONValue json, string where = "EditorialCapabilities")
     {
         EditorialCapabilities value;
-        value.mutationsEnabled = field!(bool)(json, "mutationsEnabled", where);
-        value.draftEditing = field!(bool)(json, "draftEditing", where);
-        value.editLocks = field!(bool)(json, "editLocks", where);
-        value.maxUploadSize = field!(long)(json, "maxUploadSize", where);
-        value.languages = field!(string[])(json, "languages", where);
+        value.mutationsEnabled = decodeField!(bool)(json, "mutationsEnabled", where);
+        value.draftEditing = decodeField!(bool)(json, "draftEditing", where);
+        value.editLocks = decodeField!(bool)(json, "editLocks", where);
+        value.maxUploadSize = decodeField!(long)(json, "maxUploadSize", where);
+        value.languages = decodeField!(string[])(json, "languages", where);
         return value;
     }
 }
@@ -455,10 +455,10 @@ struct EditorialContentResult
     static EditorialContentResult fromJson(JSONValue json, string where = "EditorialContentResult")
     {
         EditorialContentResult value;
-        value.status = field!(EditorialContentResultStatus)(json, "status", where);
-        value.contentId = field!(Nullable!(long))(json, "contentId", where);
-        value.nodeId = field!(Nullable!(long))(json, "nodeId", where);
-        value.version_ = field!(Nullable!(long))(json, "version", where);
+        value.status = decodeField!(EditorialContentResultStatus)(json, "status", where);
+        value.contentId = decodeField!(Nullable!(long))(json, "contentId", where);
+        value.nodeId = decodeField!(Nullable!(long))(json, "nodeId", where);
+        value.version_ = decodeField!(Nullable!(long))(json, "version", where);
         return value;
     }
 }
@@ -491,12 +491,12 @@ struct EditorialDiff
     static EditorialDiff fromJson(JSONValue json, string where = "EditorialDiff")
     {
         EditorialDiff value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.from = field!(long)(json, "from", where);
-        value.to = field!(long)(json, "to", where);
-        value.language = field!(string)(json, "language", where);
-        value.changed = field!(long)(json, "changed", where);
-        value.fields = field!(EditorialDiffField[])(json, "fields", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.from = decodeField!(long)(json, "from", where);
+        value.to = decodeField!(long)(json, "to", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.changed = decodeField!(long)(json, "changed", where);
+        value.fields = decodeField!(EditorialDiffField[])(json, "fields", where);
         return value;
     }
 }
@@ -514,11 +514,11 @@ struct EditorialDiffField
     static EditorialDiffField fromJson(JSONValue json, string where = "EditorialDiffField")
     {
         EditorialDiffField value;
-        value.identifier = field!(string)(json, "identifier", where);
-        value.datatype = field!(string)(json, "datatype", where);
-        value.from = field!(Nullable!(string))(json, "from", where);
-        value.to = field!(Nullable!(string))(json, "to", where);
-        value.changed = field!(bool)(json, "changed", where);
+        value.identifier = decodeField!(string)(json, "identifier", where);
+        value.datatype = decodeField!(string)(json, "datatype", where);
+        value.from = decodeField!(Nullable!(string))(json, "from", where);
+        value.to = decodeField!(Nullable!(string))(json, "to", where);
+        value.changed = decodeField!(bool)(json, "changed", where);
         return value;
     }
 }
@@ -534,9 +534,9 @@ struct EditorialEditing
     static EditorialEditing fromJson(JSONValue json, string where = "EditorialEditing")
     {
         EditorialEditing value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.minutes = field!(long)(json, "minutes", where);
-        value.items = field!(EditorialEditingItem[])(json, "items", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.minutes = decodeField!(long)(json, "minutes", where);
+        value.items = decodeField!(EditorialEditingItem[])(json, "items", where);
         return value;
     }
 }
@@ -554,11 +554,11 @@ struct EditorialEditingItem
     static EditorialEditingItem fromJson(JSONValue json, string where = "EditorialEditingItem")
     {
         EditorialEditingItem value;
-        value.version_ = field!(long)(json, "version", where);
-        value.language = field!(string)(json, "language", where);
-        value.creatorId = field!(long)(json, "creatorId", where);
-        value.mine = field!(bool)(json, "mine", where);
-        value.modified = field!(string)(json, "modified", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.creatorId = decodeField!(long)(json, "creatorId", where);
+        value.mine = decodeField!(bool)(json, "mine", where);
+        value.modified = decodeField!(string)(json, "modified", where);
         return value;
     }
 }
@@ -577,9 +577,9 @@ struct EditorialField
     static EditorialField fromJson(JSONValue json, string where = "EditorialField")
     {
         EditorialField value;
-        value.identifier = field!(string)(json, "identifier", where);
-        value.value = field!(Nullable!(string))(json, "value", where);
-        value.format = field!(Nullable!(EditorialFieldFormat))(json, "format", where);
+        value.identifier = decodeField!(string)(json, "identifier", where);
+        value.value = decodeField!(Nullable!(string))(json, "value", where);
+        value.format = decodeField!(Nullable!(EditorialFieldFormat))(json, "format", where);
         return value;
     }
 }
@@ -621,21 +621,21 @@ struct EditorialForm
     static EditorialForm fromJson(JSONValue json, string where = "EditorialForm")
     {
         EditorialForm value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.language = field!(string)(json, "language", where);
-        value.languageName = field!(string)(json, "languageName", where);
-        value.initialLanguage = field!(string)(json, "initialLanguage", where);
-        value.objectName = field!(string)(json, "objectName", where);
-        value.classIdentifier = field!(string)(json, "classIdentifier", where);
-        value.className = field!(string)(json, "className", where);
-        value.classDescription = field!(string)(json, "classDescription", where);
-        value.categories = field!(EditorialFormCategories)(json, "categories", where);
-        value.additionalTemplates = field!(string[])(json, "additionalTemplates", where);
-        value.formToken = field!(Nullable!(string))(json, "formToken", where);
-        value.redirectAfter = field!(string)(json, "redirectAfter", where);
-        value.fields = field!(EditorialFormField[])(json, "fields", where);
-        value.page = field!(EditorialFormPage)(json, "page", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.languageName = decodeField!(string)(json, "languageName", where);
+        value.initialLanguage = decodeField!(string)(json, "initialLanguage", where);
+        value.objectName = decodeField!(string)(json, "objectName", where);
+        value.classIdentifier = decodeField!(string)(json, "classIdentifier", where);
+        value.className = decodeField!(string)(json, "className", where);
+        value.classDescription = decodeField!(string)(json, "classDescription", where);
+        value.categories = decodeField!(EditorialFormCategories)(json, "categories", where);
+        value.additionalTemplates = decodeField!(string[])(json, "additionalTemplates", where);
+        value.formToken = decodeField!(Nullable!(string))(json, "formToken", where);
+        value.redirectAfter = decodeField!(string)(json, "redirectAfter", where);
+        value.fields = decodeField!(EditorialFormField[])(json, "fields", where);
+        value.page = decodeField!(EditorialFormPage)(json, "page", where);
         return value;
     }
 }
@@ -650,8 +650,8 @@ struct EditorialFormCategories
     static EditorialFormCategories fromJson(JSONValue json, string where = "EditorialFormCategories")
     {
         EditorialFormCategories value;
-        value.default_ = field!(string)(json, "default", where);
-        value.names = field!(EditorialFormCategoriesNamesItem[])(json, "names", where);
+        value.default_ = decodeField!(string)(json, "default", where);
+        value.names = decodeField!(EditorialFormCategoriesNamesItem[])(json, "names", where);
         return value;
     }
 }
@@ -665,8 +665,8 @@ struct EditorialFormCategoriesNamesItem
     static EditorialFormCategoriesNamesItem fromJson(JSONValue json, string where = "EditorialFormCategoriesNamesItem")
     {
         EditorialFormCategoriesNamesItem value;
-        value.identifier = field!(string)(json, "identifier", where);
-        value.name = field!(string)(json, "name", where);
+        value.identifier = decodeField!(string)(json, "identifier", where);
+        value.name = decodeField!(string)(json, "name", where);
         return value;
     }
 }
@@ -703,24 +703,24 @@ struct EditorialFormField
     static EditorialFormField fromJson(JSONValue json, string where = "EditorialFormField")
     {
         EditorialFormField value;
-        value.id = field!(long)(json, "id", where);
-        value.classAttributeId = field!(long)(json, "classAttributeId", where);
-        value.identifier = field!(string)(json, "identifier", where);
-        value.name = field!(string)(json, "name", where);
-        value.description = field!(string)(json, "description", where);
-        value.datatype = field!(string)(json, "datatype", where);
-        value.category = field!(string)(json, "category", where);
-        value.required = field!(bool)(json, "required", where);
-        value.informationCollector = field!(bool)(json, "informationCollector", where);
-        value.canTranslate = field!(bool)(json, "canTranslate", where);
-        value.groupedInput = field!(bool)(json, "groupedInput", where);
-        value.hidden = field!(bool)(json, "hidden", where);
-        value.dataText = field!(Nullable!(string))(json, "dataText", where);
-        value.dataInt = field!(Nullable!(long))(json, "dataInt", where);
-        value.dataFloat = field!(Nullable!(double))(json, "dataFloat", where);
-        value.account = field!(Nullable!(EditorialFormFieldAccount))(json, "account", where);
-        value.settings = field!(EditorialFormFieldSettings)(json, "settings", where);
-        value.state = field!(Nullable!(JSONValue))(json, "state", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.classAttributeId = decodeField!(long)(json, "classAttributeId", where);
+        value.identifier = decodeField!(string)(json, "identifier", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.description = decodeField!(string)(json, "description", where);
+        value.datatype = decodeField!(string)(json, "datatype", where);
+        value.category = decodeField!(string)(json, "category", where);
+        value.required = decodeField!(bool)(json, "required", where);
+        value.informationCollector = decodeField!(bool)(json, "informationCollector", where);
+        value.canTranslate = decodeField!(bool)(json, "canTranslate", where);
+        value.groupedInput = decodeField!(bool)(json, "groupedInput", where);
+        value.hidden = decodeField!(bool)(json, "hidden", where);
+        value.dataText = decodeField!(Nullable!(string))(json, "dataText", where);
+        value.dataInt = decodeField!(Nullable!(long))(json, "dataInt", where);
+        value.dataFloat = decodeField!(Nullable!(double))(json, "dataFloat", where);
+        value.account = decodeField!(Nullable!(EditorialFormFieldAccount))(json, "account", where);
+        value.settings = decodeField!(EditorialFormFieldSettings)(json, "settings", where);
+        value.state = decodeField!(Nullable!(JSONValue))(json, "state", where);
         return value;
     }
 }
@@ -736,9 +736,9 @@ struct EditorialFormFieldAccount
     static EditorialFormFieldAccount fromJson(JSONValue json, string where = "EditorialFormFieldAccount")
     {
         EditorialFormFieldAccount value;
-        value.login = field!(Nullable!(string))(json, "login", where);
-        value.email = field!(Nullable!(string))(json, "email", where);
-        value.hasStoredLogin = field!(Nullable!(bool))(json, "hasStoredLogin", where);
+        value.login = decodeField!(Nullable!(string))(json, "login", where);
+        value.email = decodeField!(Nullable!(string))(json, "email", where);
+        value.hasStoredLogin = decodeField!(Nullable!(bool))(json, "hasStoredLogin", where);
         return value;
     }
 }
@@ -764,19 +764,19 @@ struct EditorialFormFieldSettings
     static EditorialFormFieldSettings fromJson(JSONValue json, string where = "EditorialFormFieldSettings")
     {
         EditorialFormFieldSettings value;
-        value.dataInt1 = field!(Nullable!(long))(json, "dataInt1", where);
-        value.dataInt2 = field!(Nullable!(long))(json, "dataInt2", where);
-        value.dataInt3 = field!(Nullable!(long))(json, "dataInt3", where);
-        value.dataInt4 = field!(Nullable!(long))(json, "dataInt4", where);
-        value.dataFloat1 = field!(Nullable!(double))(json, "dataFloat1", where);
-        value.dataFloat2 = field!(Nullable!(double))(json, "dataFloat2", where);
-        value.dataFloat3 = field!(Nullable!(double))(json, "dataFloat3", where);
-        value.dataFloat4 = field!(Nullable!(double))(json, "dataFloat4", where);
-        value.dataText1 = field!(Nullable!(string))(json, "dataText1", where);
-        value.dataText2 = field!(Nullable!(string))(json, "dataText2", where);
-        value.dataText3 = field!(Nullable!(string))(json, "dataText3", where);
-        value.dataText4 = field!(Nullable!(string))(json, "dataText4", where);
-        value.dataText5 = field!(Nullable!(string))(json, "dataText5", where);
+        value.dataInt1 = decodeField!(Nullable!(long))(json, "dataInt1", where);
+        value.dataInt2 = decodeField!(Nullable!(long))(json, "dataInt2", where);
+        value.dataInt3 = decodeField!(Nullable!(long))(json, "dataInt3", where);
+        value.dataInt4 = decodeField!(Nullable!(long))(json, "dataInt4", where);
+        value.dataFloat1 = decodeField!(Nullable!(double))(json, "dataFloat1", where);
+        value.dataFloat2 = decodeField!(Nullable!(double))(json, "dataFloat2", where);
+        value.dataFloat3 = decodeField!(Nullable!(double))(json, "dataFloat3", where);
+        value.dataFloat4 = decodeField!(Nullable!(double))(json, "dataFloat4", where);
+        value.dataText1 = decodeField!(Nullable!(string))(json, "dataText1", where);
+        value.dataText2 = decodeField!(Nullable!(string))(json, "dataText2", where);
+        value.dataText3 = decodeField!(Nullable!(string))(json, "dataText3", where);
+        value.dataText4 = decodeField!(Nullable!(string))(json, "dataText4", where);
+        value.dataText5 = decodeField!(Nullable!(string))(json, "dataText5", where);
         return value;
     }
 }
@@ -800,12 +800,12 @@ struct EditorialFormPage
     static EditorialFormPage fromJson(JSONValue json, string where = "EditorialFormPage")
     {
         EditorialFormPage value;
-        value.locked = field!(bool)(json, "locked", where);
-        value.blocks = field!(EditorialFormPageBlocksItem[])(json, "blocks", where);
-        value.stylesheetFiles = field!(string[])(json, "stylesheetFiles", where);
-        value.scriptFiles = field!(string[])(json, "scriptFiles", where);
-        value.stylesheets = field!(string[])(json, "stylesheets", where);
-        value.scripts = field!(string[])(json, "scripts", where);
+        value.locked = decodeField!(bool)(json, "locked", where);
+        value.blocks = decodeField!(EditorialFormPageBlocksItem[])(json, "blocks", where);
+        value.stylesheetFiles = decodeField!(string[])(json, "stylesheetFiles", where);
+        value.scriptFiles = decodeField!(string[])(json, "scriptFiles", where);
+        value.stylesheets = decodeField!(string[])(json, "stylesheets", where);
+        value.scripts = decodeField!(string[])(json, "scripts", where);
         return value;
     }
 }
@@ -820,8 +820,8 @@ struct EditorialFormPageBlocksItem
     static EditorialFormPageBlocksItem fromJson(JSONValue json, string where = "EditorialFormPageBlocksItem")
     {
         EditorialFormPageBlocksItem value;
-        value.template_ = field!(string)(json, "template", where);
-        value.html = field!(string)(json, "html", where);
+        value.template_ = decodeField!(string)(json, "template", where);
+        value.html = decodeField!(string)(json, "html", where);
         return value;
     }
 }
@@ -840,13 +840,13 @@ struct EditorialInbox
     static EditorialInbox fromJson(JSONValue json, string where = "EditorialInbox")
     {
         EditorialInbox value;
-        value.items = field!(EditorialInboxItem[])(json, "items", where);
-        value.total = field!(long)(json, "total", where);
-        value.offset = field!(long)(json, "offset", where);
-        value.limit = field!(long)(json, "limit", where);
-        value.waiting = field!(long)(json, "waiting", where);
-        value.waitingForMe = field!(long)(json, "waitingForMe", where);
-        value.unreadItems = field!(long)(json, "unreadItems", where);
+        value.items = decodeField!(EditorialInboxItem[])(json, "items", where);
+        value.total = decodeField!(long)(json, "total", where);
+        value.offset = decodeField!(long)(json, "offset", where);
+        value.limit = decodeField!(long)(json, "limit", where);
+        value.waiting = decodeField!(long)(json, "waiting", where);
+        value.waitingForMe = decodeField!(long)(json, "waitingForMe", where);
+        value.unreadItems = decodeField!(long)(json, "unreadItems", where);
         return value;
     }
 }
@@ -876,22 +876,22 @@ struct EditorialInboxItem
     static EditorialInboxItem fromJson(JSONValue json, string where = "EditorialInboxItem")
     {
         EditorialInboxItem value;
-        value.id = field!(long)(json, "id", where);
-        value.type = field!(string)(json, "type", where);
-        value.typeName = field!(string)(json, "typeName", where);
-        value.state = field!(EditorialInboxItemState)(json, "state", where);
-        value.title = field!(string)(json, "title", where);
-        value.objectId = field!(long)(json, "objectId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.authorId = field!(long)(json, "authorId", where);
-        value.isCreator = field!(bool)(json, "isCreator", where);
-        value.isApprover = field!(bool)(json, "isApprover", where);
-        value.unread = field!(bool)(json, "unread", where);
-        value.unreadMessages = field!(long)(json, "unreadMessages", where);
-        value.messageCount = field!(long)(json, "messageCount", where);
-        value.groupId = field!(long)(json, "groupId", where);
-        value.created = field!(string)(json, "created", where);
-        value.modified = field!(string)(json, "modified", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.type = decodeField!(string)(json, "type", where);
+        value.typeName = decodeField!(string)(json, "typeName", where);
+        value.state = decodeField!(EditorialInboxItemState)(json, "state", where);
+        value.title = decodeField!(string)(json, "title", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.authorId = decodeField!(long)(json, "authorId", where);
+        value.isCreator = decodeField!(bool)(json, "isCreator", where);
+        value.isApprover = decodeField!(bool)(json, "isApprover", where);
+        value.unread = decodeField!(bool)(json, "unread", where);
+        value.unreadMessages = decodeField!(long)(json, "unreadMessages", where);
+        value.messageCount = decodeField!(long)(json, "messageCount", where);
+        value.groupId = decodeField!(long)(json, "groupId", where);
+        value.created = decodeField!(string)(json, "created", where);
+        value.modified = decodeField!(string)(json, "modified", where);
         return value;
     }
 }
@@ -926,14 +926,14 @@ struct EditorialLock
     static EditorialLock fromJson(JSONValue json, string where = "EditorialLock")
     {
         EditorialLock value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.language = field!(string)(json, "language", where);
-        value.held = field!(bool)(json, "held", where);
-        value.userId = field!(Nullable!(long))(json, "userId", where);
-        value.userName = field!(Nullable!(string))(json, "userName", where);
-        value.acquired = field!(Nullable!(string))(json, "acquired", where);
-        value.expires = field!(Nullable!(string))(json, "expires", where);
-        value.mine = field!(bool)(json, "mine", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.held = decodeField!(bool)(json, "held", where);
+        value.userId = decodeField!(Nullable!(long))(json, "userId", where);
+        value.userName = decodeField!(Nullable!(string))(json, "userName", where);
+        value.acquired = decodeField!(Nullable!(string))(json, "acquired", where);
+        value.expires = decodeField!(Nullable!(string))(json, "expires", where);
+        value.mine = decodeField!(bool)(json, "mine", where);
         return value;
     }
 }
@@ -959,18 +959,18 @@ struct EditorialMyDraft
     static EditorialMyDraft fromJson(JSONValue json, string where = "EditorialMyDraft")
     {
         EditorialMyDraft value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.status = field!(EditorialMyDraftStatus)(json, "status", where);
-        value.creatorId = field!(long)(json, "creatorId", where);
-        value.mine = field!(bool)(json, "mine", where);
-        value.created = field!(string)(json, "created", where);
-        value.modified = field!(string)(json, "modified", where);
-        value.initialLanguage = field!(string)(json, "initialLanguage", where);
-        value.languages = field!(string[])(json, "languages", where);
-        value.language = field!(string)(json, "language", where);
-        value.name = field!(string)(json, "name", where);
-        value.classIdentifier = field!(string)(json, "classIdentifier", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.status = decodeField!(EditorialMyDraftStatus)(json, "status", where);
+        value.creatorId = decodeField!(long)(json, "creatorId", where);
+        value.mine = decodeField!(bool)(json, "mine", where);
+        value.created = decodeField!(string)(json, "created", where);
+        value.modified = decodeField!(string)(json, "modified", where);
+        value.initialLanguage = decodeField!(string)(json, "initialLanguage", where);
+        value.languages = decodeField!(string[])(json, "languages", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.classIdentifier = decodeField!(string)(json, "classIdentifier", where);
         return value;
     }
 }
@@ -998,10 +998,10 @@ struct EditorialMyDraftPage
     static EditorialMyDraftPage fromJson(JSONValue json, string where = "EditorialMyDraftPage")
     {
         EditorialMyDraftPage value;
-        value.items = field!(EditorialMyDraft[])(json, "items", where);
-        value.total = field!(long)(json, "total", where);
-        value.offset = field!(long)(json, "offset", where);
-        value.limit = field!(long)(json, "limit", where);
+        value.items = decodeField!(EditorialMyDraft[])(json, "items", where);
+        value.total = decodeField!(long)(json, "total", where);
+        value.offset = decodeField!(long)(json, "offset", where);
+        value.limit = decodeField!(long)(json, "limit", where);
         return value;
     }
 }
@@ -1019,11 +1019,11 @@ struct EditorialPreviewToken
     static EditorialPreviewToken fromJson(JSONValue json, string where = "EditorialPreviewToken")
     {
         EditorialPreviewToken value;
-        value.token = field!(string)(json, "token", where);
-        value.expires = field!(string)(json, "expires", where);
-        value.contentId = field!(long)(json, "contentId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.language = field!(string)(json, "language", where);
+        value.token = decodeField!(string)(json, "token", where);
+        value.expires = decodeField!(string)(json, "expires", where);
+        value.contentId = decodeField!(long)(json, "contentId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.language = decodeField!(string)(json, "language", where);
         return value;
     }
 }
@@ -1040,9 +1040,9 @@ struct EditorialSchedule
     static EditorialSchedule fromJson(JSONValue json, string where = "EditorialSchedule")
     {
         EditorialSchedule value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.publish = field!(EditorialSchedulePublish)(json, "publish", where);
-        value.takeDown = field!(EditorialScheduleTakeDown)(json, "takeDown", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.publish = decodeField!(EditorialSchedulePublish)(json, "publish", where);
+        value.takeDown = decodeField!(EditorialScheduleTakeDown)(json, "takeDown", where);
         return value;
     }
 }
@@ -1063,11 +1063,11 @@ struct EditorialSchedulePublish
     static EditorialSchedulePublish fromJson(JSONValue json, string where = "EditorialSchedulePublish")
     {
         EditorialSchedulePublish value;
-        value.available = field!(bool)(json, "available", where);
-        value.field = field!(Nullable!(string))(json, "field", where);
-        value.precision = field!(Nullable!(string))(json, "precision", where);
-        value.why = field!(Nullable!(string))(json, "why", where);
-        value.at = field!(Nullable!(string))(json, "at", where);
+        value.available = decodeField!(bool)(json, "available", where);
+        value.field = decodeField!(Nullable!(string))(json, "field", where);
+        value.precision = decodeField!(Nullable!(string))(json, "precision", where);
+        value.why = decodeField!(Nullable!(string))(json, "why", where);
+        value.at = decodeField!(Nullable!(string))(json, "at", where);
         return value;
     }
 }
@@ -1088,11 +1088,11 @@ struct EditorialScheduleTakeDown
     static EditorialScheduleTakeDown fromJson(JSONValue json, string where = "EditorialScheduleTakeDown")
     {
         EditorialScheduleTakeDown value;
-        value.available = field!(bool)(json, "available", where);
-        value.field = field!(Nullable!(string))(json, "field", where);
-        value.precision = field!(Nullable!(string))(json, "precision", where);
-        value.why = field!(Nullable!(string))(json, "why", where);
-        value.at = field!(Nullable!(string))(json, "at", where);
+        value.available = decodeField!(bool)(json, "available", where);
+        value.field = decodeField!(Nullable!(string))(json, "field", where);
+        value.precision = decodeField!(Nullable!(string))(json, "precision", where);
+        value.why = decodeField!(Nullable!(string))(json, "why", where);
+        value.at = decodeField!(Nullable!(string))(json, "at", where);
         return value;
     }
 }
@@ -1114,12 +1114,12 @@ struct EditorialScheduleResult
     static EditorialScheduleResult fromJson(JSONValue json, string where = "EditorialScheduleResult")
     {
         EditorialScheduleResult value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.publishAt = field!(Nullable!(string))(json, "publishAt", where);
-        value.takeDownAt = field!(Nullable!(string))(json, "takeDownAt", where);
-        value.deferred = field!(bool)(json, "deferred", where);
-        value.status = field!(EditorialScheduleResultStatus)(json, "status", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.publishAt = decodeField!(Nullable!(string))(json, "publishAt", where);
+        value.takeDownAt = decodeField!(Nullable!(string))(json, "takeDownAt", where);
+        value.deferred = decodeField!(bool)(json, "deferred", where);
+        value.status = decodeField!(EditorialScheduleResultStatus)(json, "status", where);
         return value;
     }
 }
@@ -1153,15 +1153,15 @@ struct EditorialVersion
     static EditorialVersion fromJson(JSONValue json, string where = "EditorialVersion")
     {
         EditorialVersion value;
-        value.objectId = field!(long)(json, "objectId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.status = field!(EditorialVersionStatus)(json, "status", where);
-        value.creatorId = field!(long)(json, "creatorId", where);
-        value.mine = field!(bool)(json, "mine", where);
-        value.created = field!(string)(json, "created", where);
-        value.modified = field!(string)(json, "modified", where);
-        value.initialLanguage = field!(string)(json, "initialLanguage", where);
-        value.languages = field!(string[])(json, "languages", where);
+        value.objectId = decodeField!(long)(json, "objectId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.status = decodeField!(EditorialVersionStatus)(json, "status", where);
+        value.creatorId = decodeField!(long)(json, "creatorId", where);
+        value.mine = decodeField!(bool)(json, "mine", where);
+        value.created = decodeField!(string)(json, "created", where);
+        value.modified = decodeField!(string)(json, "modified", where);
+        value.initialLanguage = decodeField!(string)(json, "initialLanguage", where);
+        value.languages = decodeField!(string[])(json, "languages", where);
         return value;
     }
 }
@@ -1189,10 +1189,10 @@ struct EditorialVersionPage
     static EditorialVersionPage fromJson(JSONValue json, string where = "EditorialVersionPage")
     {
         EditorialVersionPage value;
-        value.items = field!(EditorialVersion[])(json, "items", where);
-        value.total = field!(long)(json, "total", where);
-        value.offset = field!(long)(json, "offset", where);
-        value.limit = field!(long)(json, "limit", where);
+        value.items = decodeField!(EditorialVersion[])(json, "items", where);
+        value.total = decodeField!(long)(json, "total", where);
+        value.offset = decodeField!(long)(json, "offset", where);
+        value.limit = decodeField!(long)(json, "limit", where);
         return value;
     }
 }
@@ -1216,14 +1216,14 @@ struct EnhancedLink
     static EnhancedLink fromJson(JSONValue json, string where = "EnhancedLink")
     {
         EnhancedLink value;
-        value.type = field!(Nullable!(EnhancedLinkType))(json, "type", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.label = field!(Nullable!(string))(json, "label", where);
-        value.target = field!(Nullable!(string))(json, "target", where);
-        value.suffix = field!(Nullable!(string))(json, "suffix", where);
-        value.rel = field!(Nullable!(string))(json, "rel", where);
-        value.reference = field!(Nullable!(string))(json, "reference", where);
-        value.content = field!(Nullable!(ContentReference))(json, "content", where);
+        value.type = decodeField!(Nullable!(EnhancedLinkType))(json, "type", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.label = decodeField!(Nullable!(string))(json, "label", where);
+        value.target = decodeField!(Nullable!(string))(json, "target", where);
+        value.suffix = decodeField!(Nullable!(string))(json, "suffix", where);
+        value.rel = decodeField!(Nullable!(string))(json, "rel", where);
+        value.reference = decodeField!(Nullable!(string))(json, "reference", where);
+        value.content = decodeField!(Nullable!(ContentReference))(json, "content", where);
         return value;
     }
 }
@@ -1247,8 +1247,8 @@ struct EnumValue
     static EnumValue fromJson(JSONValue json, string where = "EnumValue")
     {
         EnumValue value;
-        value.element = field!(Nullable!(string))(json, "element", where);
-        value.value = field!(Nullable!(string))(json, "value", where);
+        value.element = decodeField!(Nullable!(string))(json, "element", where);
+        value.value = decodeField!(Nullable!(string))(json, "value", where);
         return value;
     }
 }
@@ -1264,9 +1264,9 @@ struct GeoLocation
     static GeoLocation fromJson(JSONValue json, string where = "GeoLocation")
     {
         GeoLocation value;
-        value.latitude = field!(Nullable!(double))(json, "latitude", where);
-        value.longitude = field!(Nullable!(double))(json, "longitude", where);
-        value.address = field!(Nullable!(string))(json, "address", where);
+        value.latitude = decodeField!(Nullable!(double))(json, "latitude", where);
+        value.longitude = decodeField!(Nullable!(double))(json, "longitude", where);
+        value.address = decodeField!(Nullable!(string))(json, "address", where);
         return value;
     }
 }
@@ -1287,13 +1287,13 @@ struct Image
     static Image fromJson(JSONValue json, string where = "Image")
     {
         Image value;
-        value.alt = field!(Nullable!(string))(json, "alt", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.width = field!(Nullable!(long))(json, "width", where);
-        value.height = field!(Nullable!(long))(json, "height", where);
-        value.mimeType = field!(Nullable!(string))(json, "mimeType", where);
-        value.focalPoint = field!(Nullable!(ImageFocalPoint))(json, "focalPoint", where);
-        value.variations = field!(ImageVariation[])(json, "variations", where);
+        value.alt = decodeField!(Nullable!(string))(json, "alt", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.width = decodeField!(Nullable!(long))(json, "width", where);
+        value.height = decodeField!(Nullable!(long))(json, "height", where);
+        value.mimeType = decodeField!(Nullable!(string))(json, "mimeType", where);
+        value.focalPoint = decodeField!(Nullable!(ImageFocalPoint))(json, "focalPoint", where);
+        value.variations = decodeField!(ImageVariation[])(json, "variations", where);
         return value;
     }
 }
@@ -1308,8 +1308,8 @@ struct ImageFocalPoint
     static ImageFocalPoint fromJson(JSONValue json, string where = "ImageFocalPoint")
     {
         ImageFocalPoint value;
-        value.x = field!(long)(json, "x", where);
-        value.y = field!(long)(json, "y", where);
+        value.x = decodeField!(long)(json, "x", where);
+        value.y = decodeField!(long)(json, "y", where);
         return value;
     }
 }
@@ -1327,11 +1327,11 @@ struct ImageVariation
     static ImageVariation fromJson(JSONValue json, string where = "ImageVariation")
     {
         ImageVariation value;
-        value.alias_ = field!(string)(json, "alias", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.width = field!(Nullable!(long))(json, "width", where);
-        value.height = field!(Nullable!(long))(json, "height", where);
-        value.mimeType = field!(Nullable!(string))(json, "mimeType", where);
+        value.alias_ = decodeField!(string)(json, "alias", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.width = decodeField!(Nullable!(long))(json, "width", where);
+        value.height = decodeField!(Nullable!(long))(json, "height", where);
+        value.mimeType = decodeField!(Nullable!(string))(json, "mimeType", where);
         return value;
     }
 }
@@ -1346,8 +1346,8 @@ struct Link
     static Link fromJson(JSONValue json, string where = "Link")
     {
         Link value;
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.text = field!(Nullable!(string))(json, "text", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.text = decodeField!(Nullable!(string))(json, "text", where);
         return value;
     }
 }
@@ -1372,18 +1372,18 @@ struct Location
     static Location fromJson(JSONValue json, string where = "Location")
     {
         Location value;
-        value.id = field!(long)(json, "id", where);
-        value.remoteId = field!(Nullable!(string))(json, "remoteId", where);
-        value.parentId = field!(Nullable!(long))(json, "parentId", where);
-        value.contentId = field!(long)(json, "contentId", where);
-        value.depth = field!(long)(json, "depth", where);
-        value.pathString = field!(string)(json, "pathString", where);
-        value.priority = field!(long)(json, "priority", where);
-        value.hidden = field!(bool)(json, "hidden", where);
-        value.invisible = field!(bool)(json, "invisible", where);
-        value.urlAlias = field!(Nullable!(string))(json, "urlAlias", where);
-        value.href = field!(string)(json, "href", where);
-        value.childrenHref = field!(string)(json, "childrenHref", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.remoteId = decodeField!(Nullable!(string))(json, "remoteId", where);
+        value.parentId = decodeField!(Nullable!(long))(json, "parentId", where);
+        value.contentId = decodeField!(long)(json, "contentId", where);
+        value.depth = decodeField!(long)(json, "depth", where);
+        value.pathString = decodeField!(string)(json, "pathString", where);
+        value.priority = decodeField!(long)(json, "priority", where);
+        value.hidden = decodeField!(bool)(json, "hidden", where);
+        value.invisible = decodeField!(bool)(json, "invisible", where);
+        value.urlAlias = decodeField!(Nullable!(string))(json, "urlAlias", where);
+        value.href = decodeField!(string)(json, "href", where);
+        value.childrenHref = decodeField!(string)(json, "childrenHref", where);
         return value;
     }
 }
@@ -1398,8 +1398,8 @@ struct Matrix
     static Matrix fromJson(JSONValue json, string where = "Matrix")
     {
         Matrix value;
-        value.columns = field!(string[])(json, "columns", where);
-        value.rows = field!(Nullable!(string)[][])(json, "rows", where);
+        value.columns = decodeField!(string[])(json, "columns", where);
+        value.rows = decodeField!(Nullable!(string)[][])(json, "rows", where);
         return value;
     }
 }
@@ -1416,10 +1416,10 @@ struct MediaAlias
     static MediaAlias fromJson(JSONValue json, string where = "MediaAlias")
     {
         MediaAlias value;
-        value.name = field!(string)(json, "name", where);
-        value.maxWidth = field!(Nullable!(long))(json, "maxWidth", where);
-        value.maxHeight = field!(Nullable!(long))(json, "maxHeight", where);
-        value.filters = field!(string[])(json, "filters", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.maxWidth = decodeField!(Nullable!(long))(json, "maxWidth", where);
+        value.maxHeight = decodeField!(Nullable!(long))(json, "maxHeight", where);
+        value.filters = decodeField!(string[])(json, "filters", where);
         return value;
     }
 }
@@ -1437,10 +1437,10 @@ struct MediaAliases
     static MediaAliases fromJson(JSONValue json, string where = "MediaAliases")
     {
         MediaAliases value;
-        value.generation = field!(MediaAliasesGeneration)(json, "generation", where);
-        value.negotiate = field!(bool)(json, "negotiate", where);
-        value.formats = field!(MediaAliasesFormatsItem[])(json, "formats", where);
-        value.aliases = field!(MediaAlias[])(json, "aliases", where);
+        value.generation = decodeField!(MediaAliasesGeneration)(json, "generation", where);
+        value.negotiate = decodeField!(bool)(json, "negotiate", where);
+        value.formats = decodeField!(MediaAliasesFormatsItem[])(json, "formats", where);
+        value.aliases = decodeField!(MediaAlias[])(json, "aliases", where);
         return value;
     }
 }
@@ -1472,10 +1472,10 @@ struct MediaCrop
     static MediaCrop fromJson(JSONValue json, string where = "MediaCrop")
     {
         MediaCrop value;
-        value.x = field!(double)(json, "x", where);
-        value.y = field!(double)(json, "y", where);
-        value.width = field!(double)(json, "width", where);
-        value.height = field!(double)(json, "height", where);
+        value.x = decodeField!(double)(json, "x", where);
+        value.y = decodeField!(double)(json, "y", where);
+        value.width = decodeField!(double)(json, "width", where);
+        value.height = decodeField!(double)(json, "height", where);
         return value;
     }
 }
@@ -1489,8 +1489,8 @@ struct MediaExifEntry
     static MediaExifEntry fromJson(JSONValue json, string where = "MediaExifEntry")
     {
         MediaExifEntry value;
-        value.tag = field!(string)(json, "tag", where);
-        value.value = field!(string)(json, "value", where);
+        value.tag = decodeField!(string)(json, "tag", where);
+        value.value = decodeField!(string)(json, "value", where);
         return value;
     }
 }
@@ -1505,8 +1505,8 @@ struct MediaFocalPoint
     static MediaFocalPoint fromJson(JSONValue json, string where = "MediaFocalPoint")
     {
         MediaFocalPoint value;
-        value.x = field!(double)(json, "x", where);
-        value.y = field!(double)(json, "y", where);
+        value.x = decodeField!(double)(json, "x", where);
+        value.y = decodeField!(double)(json, "y", where);
         return value;
     }
 }
@@ -1523,11 +1523,11 @@ struct MediaFocalPointResult
     static MediaFocalPointResult fromJson(JSONValue json, string where = "MediaFocalPointResult")
     {
         MediaFocalPointResult value;
-        value.contentId = field!(long)(json, "contentId", where);
-        value.attribute = field!(string)(json, "attribute", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.focalPoint = field!(Nullable!(MediaFocalPoint))(json, "focalPoint", where);
-        value.crop = field!(Nullable!(MediaCrop))(json, "crop", where);
+        value.contentId = decodeField!(long)(json, "contentId", where);
+        value.attribute = decodeField!(string)(json, "attribute", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.focalPoint = decodeField!(Nullable!(MediaFocalPoint))(json, "focalPoint", where);
+        value.crop = decodeField!(Nullable!(MediaCrop))(json, "crop", where);
         return value;
     }
 }
@@ -1550,15 +1550,15 @@ struct MediaImage
     static MediaImage fromJson(JSONValue json, string where = "MediaImage")
     {
         MediaImage value;
-        value.contentId = field!(long)(json, "contentId", where);
-        value.attribute = field!(string)(json, "attribute", where);
-        value.alternativeText = field!(string)(json, "alternativeText", where);
-        value.original = field!(Nullable!(MediaVariation))(json, "original", where);
-        value.variations = field!(MediaVariation[])(json, "variations", where);
-        value.srcset = field!(string)(json, "srcset", where);
-        value.focalPoint = field!(Nullable!(MediaFocalPoint))(json, "focalPoint", where);
-        value.crop = field!(Nullable!(MediaCrop))(json, "crop", where);
-        value.formats = field!(string[])(json, "formats", where);
+        value.contentId = decodeField!(long)(json, "contentId", where);
+        value.attribute = decodeField!(string)(json, "attribute", where);
+        value.alternativeText = decodeField!(string)(json, "alternativeText", where);
+        value.original = decodeField!(Nullable!(MediaVariation))(json, "original", where);
+        value.variations = decodeField!(MediaVariation[])(json, "variations", where);
+        value.srcset = decodeField!(string)(json, "srcset", where);
+        value.focalPoint = decodeField!(Nullable!(MediaFocalPoint))(json, "focalPoint", where);
+        value.crop = decodeField!(Nullable!(MediaCrop))(json, "crop", where);
+        value.formats = decodeField!(string[])(json, "formats", where);
         return value;
     }
 }
@@ -1583,16 +1583,16 @@ struct MediaMetadata
     static MediaMetadata fromJson(JSONValue json, string where = "MediaMetadata")
     {
         MediaMetadata value;
-        value.contentId = field!(long)(json, "contentId", where);
-        value.attribute = field!(string)(json, "attribute", where);
-        value.datatype = field!(string)(json, "datatype", where);
-        value.fileName = field!(Nullable!(string))(json, "fileName", where);
-        value.mimeType = field!(Nullable!(string))(json, "mimeType", where);
-        value.size = field!(Nullable!(long))(json, "size", where);
-        value.width = field!(Nullable!(long))(json, "width", where);
-        value.height = field!(Nullable!(long))(json, "height", where);
-        value.pageCount = field!(Nullable!(long))(json, "pageCount", where);
-        value.exif = field!(MediaExifEntry[])(json, "exif", where);
+        value.contentId = decodeField!(long)(json, "contentId", where);
+        value.attribute = decodeField!(string)(json, "attribute", where);
+        value.datatype = decodeField!(string)(json, "datatype", where);
+        value.fileName = decodeField!(Nullable!(string))(json, "fileName", where);
+        value.mimeType = decodeField!(Nullable!(string))(json, "mimeType", where);
+        value.size = decodeField!(Nullable!(long))(json, "size", where);
+        value.width = decodeField!(Nullable!(long))(json, "width", where);
+        value.height = decodeField!(Nullable!(long))(json, "height", where);
+        value.pageCount = decodeField!(Nullable!(long))(json, "pageCount", where);
+        value.exif = decodeField!(MediaExifEntry[])(json, "exif", where);
         return value;
     }
 }
@@ -1622,19 +1622,19 @@ struct MediaUpload
     static MediaUpload fromJson(JSONValue json, string where = "MediaUpload")
     {
         MediaUpload value;
-        value.uploadId = field!(string)(json, "uploadId", where);
-        value.state = field!(MediaUploadState)(json, "state", where);
-        value.contentId = field!(long)(json, "contentId", where);
-        value.version_ = field!(long)(json, "version", where);
-        value.attribute = field!(string)(json, "attribute", where);
-        value.language = field!(string)(json, "language", where);
-        value.name = field!(string)(json, "name", where);
-        value.type = field!(string)(json, "type", where);
-        value.size = field!(long)(json, "size", where);
-        value.bytes = field!(Nullable!(long))(json, "bytes", where);
-        value.sha256 = field!(Nullable!(string))(json, "sha256", where);
-        value.reason = field!(Nullable!(string))(json, "reason", where);
-        value.expires = field!(string)(json, "expires", where);
+        value.uploadId = decodeField!(string)(json, "uploadId", where);
+        value.state = decodeField!(MediaUploadState)(json, "state", where);
+        value.contentId = decodeField!(long)(json, "contentId", where);
+        value.version_ = decodeField!(long)(json, "version", where);
+        value.attribute = decodeField!(string)(json, "attribute", where);
+        value.language = decodeField!(string)(json, "language", where);
+        value.name = decodeField!(string)(json, "name", where);
+        value.type = decodeField!(string)(json, "type", where);
+        value.size = decodeField!(long)(json, "size", where);
+        value.bytes = decodeField!(Nullable!(long))(json, "bytes", where);
+        value.sha256 = decodeField!(Nullable!(string))(json, "sha256", where);
+        value.reason = decodeField!(Nullable!(string))(json, "reason", where);
+        value.expires = decodeField!(string)(json, "expires", where);
         return value;
     }
 }
@@ -1664,11 +1664,11 @@ struct MediaUploadSigned
     static MediaUploadSigned fromJson(JSONValue json, string where = "MediaUploadSigned")
     {
         MediaUploadSigned value;
-        value.upload = field!(MediaUpload)(json, "upload", where);
-        value.url = field!(string)(json, "url", where);
-        value.method = field!(MediaUploadSignedMethod)(json, "method", where);
-        value.headers = field!(JSONValue)(json, "headers", where);
-        value.maxBytes = field!(long)(json, "maxBytes", where);
+        value.upload = decodeField!(MediaUpload)(json, "upload", where);
+        value.url = decodeField!(string)(json, "url", where);
+        value.method = decodeField!(MediaUploadSignedMethod)(json, "method", where);
+        value.headers = decodeField!(JSONValue)(json, "headers", where);
+        value.maxBytes = decodeField!(long)(json, "maxBytes", where);
         return value;
     }
 }
@@ -1692,11 +1692,11 @@ struct MediaVariation
     static MediaVariation fromJson(JSONValue json, string where = "MediaVariation")
     {
         MediaVariation value;
-        value.alias_ = field!(string)(json, "alias", where);
-        value.url = field!(string)(json, "url", where);
-        value.width = field!(Nullable!(long))(json, "width", where);
-        value.height = field!(Nullable!(long))(json, "height", where);
-        value.mimeType = field!(Nullable!(string))(json, "mimeType", where);
+        value.alias_ = decodeField!(string)(json, "alias", where);
+        value.url = decodeField!(string)(json, "url", where);
+        value.width = decodeField!(Nullable!(long))(json, "width", where);
+        value.height = decodeField!(Nullable!(long))(json, "height", where);
+        value.mimeType = decodeField!(Nullable!(string))(json, "mimeType", where);
         return value;
     }
 }
@@ -1716,13 +1716,13 @@ struct Metadata
     static Metadata fromJson(JSONValue json, string where = "Metadata")
     {
         Metadata value;
-        value.title = field!(Nullable!(string))(json, "title", where);
-        value.description = field!(Nullable!(string))(json, "description", where);
-        value.keywords = field!(string[])(json, "keywords", where);
-        value.priority = field!(Nullable!(string))(json, "priority", where);
-        value.change = field!(Nullable!(string))(json, "change", where);
-        value.sitemapUse = field!(Nullable!(bool))(json, "sitemapUse", where);
-        value.canonicalUrl = field!(Nullable!(string))(json, "canonicalUrl", where);
+        value.title = decodeField!(Nullable!(string))(json, "title", where);
+        value.description = decodeField!(Nullable!(string))(json, "description", where);
+        value.keywords = decodeField!(string[])(json, "keywords", where);
+        value.priority = decodeField!(Nullable!(string))(json, "priority", where);
+        value.change = decodeField!(Nullable!(string))(json, "change", where);
+        value.sitemapUse = decodeField!(Nullable!(bool))(json, "sitemapUse", where);
+        value.canonicalUrl = decodeField!(Nullable!(string))(json, "canonicalUrl", where);
         return value;
     }
 }
@@ -1743,13 +1743,13 @@ struct OperationProblem
     static OperationProblem fromJson(JSONValue json, string where = "OperationProblem")
     {
         OperationProblem value;
-        value.type = field!(string)(json, "type", where);
-        value.title = field!(string)(json, "title", where);
-        value.status = field!(long)(json, "status", where);
-        value.detail = field!(Nullable!(string))(json, "detail", where);
-        value.code = field!(OperationProblemCode)(json, "code", where);
-        value.requestId = field!(Nullable!(string))(json, "requestId", where);
-        value.errors = field!(Nullable!(JSONValue[]))(json, "errors", where);
+        value.type = decodeField!(string)(json, "type", where);
+        value.title = decodeField!(string)(json, "title", where);
+        value.status = decodeField!(long)(json, "status", where);
+        value.detail = decodeField!(Nullable!(string))(json, "detail", where);
+        value.code = decodeField!(OperationProblemCode)(json, "code", where);
+        value.requestId = decodeField!(Nullable!(string))(json, "requestId", where);
+        value.errors = decodeField!(Nullable!(JSONValue[]))(json, "errors", where);
         return value;
     }
 }
@@ -1791,9 +1791,9 @@ struct Option
     static Option fromJson(JSONValue json, string where = "Option")
     {
         Option value;
-        value.id = field!(Nullable!(long))(json, "id", where);
-        value.value = field!(Nullable!(string))(json, "value", where);
-        value.additionalPrice = field!(Nullable!(double))(json, "additionalPrice", where);
+        value.id = decodeField!(Nullable!(long))(json, "id", where);
+        value.value = decodeField!(Nullable!(string))(json, "value", where);
+        value.additionalPrice = decodeField!(Nullable!(double))(json, "additionalPrice", where);
         return value;
     }
 }
@@ -1808,8 +1808,8 @@ struct OptionGroup
     static OptionGroup fromJson(JSONValue json, string where = "OptionGroup")
     {
         OptionGroup value;
-        value.name = field!(Nullable!(string))(json, "name", where);
-        value.options = field!(Option[])(json, "options", where);
+        value.name = decodeField!(Nullable!(string))(json, "name", where);
+        value.options = decodeField!(Option[])(json, "options", where);
         return value;
     }
 }
@@ -1824,8 +1824,8 @@ struct OptionList
     static OptionList fromJson(JSONValue json, string where = "OptionList")
     {
         OptionList value;
-        value.name = field!(Nullable!(string))(json, "name", where);
-        value.options = field!(Option[])(json, "options", where);
+        value.name = decodeField!(Nullable!(string))(json, "name", where);
+        value.options = decodeField!(Option[])(json, "options", where);
         return value;
     }
 }
@@ -1840,9 +1840,9 @@ struct PageLinks
     static PageLinks fromJson(JSONValue json, string where = "PageLinks")
     {
         PageLinks value;
-        value.self = field!(string)(json, "self", where);
-        value.next = field!(Nullable!(string))(json, "next", where);
-        value.prev = field!(Nullable!(string))(json, "prev", where);
+        value.self = decodeField!(string)(json, "self", where);
+        value.next = decodeField!(Nullable!(string))(json, "next", where);
+        value.prev = decodeField!(Nullable!(string))(json, "prev", where);
         return value;
     }
 }
@@ -1867,14 +1867,14 @@ struct Price
     static Price fromJson(JSONValue json, string where = "Price")
     {
         Price value;
-        value.price = field!(Nullable!(double))(json, "price", where);
-        value.incVat = field!(Nullable!(double))(json, "incVat", where);
-        value.exVat = field!(Nullable!(double))(json, "exVat", where);
-        value.vatPercent = field!(Nullable!(double))(json, "vatPercent", where);
-        value.hasDiscount = field!(Nullable!(bool))(json, "hasDiscount", where);
-        value.discountPercent = field!(Nullable!(double))(json, "discountPercent", where);
-        value.discountIncVat = field!(Nullable!(double))(json, "discountIncVat", where);
-        value.discountExVat = field!(Nullable!(double))(json, "discountExVat", where);
+        value.price = decodeField!(Nullable!(double))(json, "price", where);
+        value.incVat = decodeField!(Nullable!(double))(json, "incVat", where);
+        value.exVat = decodeField!(Nullable!(double))(json, "exVat", where);
+        value.vatPercent = decodeField!(Nullable!(double))(json, "vatPercent", where);
+        value.hasDiscount = decodeField!(Nullable!(bool))(json, "hasDiscount", where);
+        value.discountPercent = decodeField!(Nullable!(double))(json, "discountPercent", where);
+        value.discountIncVat = decodeField!(Nullable!(double))(json, "discountIncVat", where);
+        value.discountExVat = decodeField!(Nullable!(double))(json, "discountExVat", where);
         return value;
     }
 }
@@ -1893,12 +1893,12 @@ struct Problem
     static Problem fromJson(JSONValue json, string where = "Problem")
     {
         Problem value;
-        value.type = field!(string)(json, "type", where);
-        value.title = field!(string)(json, "title", where);
-        value.status = field!(long)(json, "status", where);
-        value.detail = field!(Nullable!(string))(json, "detail", where);
-        value.code = field!(ProblemCode)(json, "code", where);
-        value.requestId = field!(Nullable!(string))(json, "requestId", where);
+        value.type = decodeField!(string)(json, "type", where);
+        value.title = decodeField!(string)(json, "title", where);
+        value.status = decodeField!(long)(json, "status", where);
+        value.detail = decodeField!(Nullable!(string))(json, "detail", where);
+        value.code = decodeField!(ProblemCode)(json, "code", where);
+        value.requestId = decodeField!(Nullable!(string))(json, "requestId", where);
         return value;
     }
 }
@@ -1929,10 +1929,10 @@ struct Range
     static Range fromJson(JSONValue json, string where = "Range")
     {
         Range value;
-        value.name = field!(Nullable!(string))(json, "name", where);
-        value.start = field!(Nullable!(double))(json, "start", where);
-        value.stop = field!(Nullable!(double))(json, "stop", where);
-        value.step = field!(Nullable!(double))(json, "step", where);
+        value.name = decodeField!(Nullable!(string))(json, "name", where);
+        value.start = decodeField!(Nullable!(double))(json, "start", where);
+        value.stop = decodeField!(Nullable!(double))(json, "stop", where);
+        value.step = decodeField!(Nullable!(double))(json, "step", where);
         return value;
     }
 }
@@ -1947,8 +1947,8 @@ struct Rating
     static Rating fromJson(JSONValue json, string where = "Rating")
     {
         Rating value;
-        value.average = field!(Nullable!(double))(json, "average", where);
-        value.count = field!(long)(json, "count", where);
+        value.average = decodeField!(Nullable!(double))(json, "average", where);
+        value.count = decodeField!(long)(json, "count", where);
         return value;
     }
 }
@@ -1969,10 +1969,10 @@ struct RichText
     static RichText fromJson(JSONValue json, string where = "RichText")
     {
         RichText value;
-        value.html = field!(Nullable!(string))(json, "html", where);
-        value.text = field!(Nullable!(string))(json, "text", where);
-        value.xml = field!(Nullable!(string))(json, "xml", where);
-        value.links = field!(RichTextLink[])(json, "links", where);
+        value.html = decodeField!(Nullable!(string))(json, "html", where);
+        value.text = decodeField!(Nullable!(string))(json, "text", where);
+        value.xml = decodeField!(Nullable!(string))(json, "xml", where);
+        value.links = decodeField!(RichTextLink[])(json, "links", where);
         return value;
     }
 }
@@ -2001,14 +2001,14 @@ struct RichTextLink
     static RichTextLink fromJson(JSONValue json, string where = "RichTextLink")
     {
         RichTextLink value;
-        value.urlId = field!(Nullable!(long))(json, "urlId", where);
-        value.url = field!(Nullable!(string))(json, "url", where);
-        value.nodeId = field!(Nullable!(long))(json, "nodeId", where);
-        value.objectId = field!(Nullable!(long))(json, "objectId", where);
-        value.nodeRemoteId = field!(Nullable!(string))(json, "nodeRemoteId", where);
-        value.objectRemoteId = field!(Nullable!(string))(json, "objectRemoteId", where);
-        value.href = field!(Nullable!(string))(json, "href", where);
-        value.anchor = field!(Nullable!(string))(json, "anchor", where);
+        value.urlId = decodeField!(Nullable!(long))(json, "urlId", where);
+        value.url = decodeField!(Nullable!(string))(json, "url", where);
+        value.nodeId = decodeField!(Nullable!(long))(json, "nodeId", where);
+        value.objectId = decodeField!(Nullable!(long))(json, "objectId", where);
+        value.nodeRemoteId = decodeField!(Nullable!(string))(json, "nodeRemoteId", where);
+        value.objectRemoteId = decodeField!(Nullable!(string))(json, "objectRemoteId", where);
+        value.href = decodeField!(Nullable!(string))(json, "href", where);
+        value.anchor = decodeField!(Nullable!(string))(json, "anchor", where);
         return value;
     }
 }
@@ -2023,8 +2023,8 @@ struct SelectionOption
     static SelectionOption fromJson(JSONValue json, string where = "SelectionOption")
     {
         SelectionOption value;
-        value.id = field!(long)(json, "id", where);
-        value.name = field!(Nullable!(string))(json, "name", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.name = decodeField!(Nullable!(string))(json, "name", where);
         return value;
     }
 }
@@ -2047,14 +2047,14 @@ struct Tag
     static Tag fromJson(JSONValue json, string where = "Tag")
     {
         Tag value;
-        value.id = field!(long)(json, "id", where);
-        value.keyword = field!(string)(json, "keyword", where);
-        value.remoteId = field!(Nullable!(string))(json, "remoteId", where);
-        value.parentId = field!(long)(json, "parentId", where);
-        value.mainTagId = field!(long)(json, "mainTagId", where);
-        value.depth = field!(Nullable!(long))(json, "depth", where);
-        value.pathString = field!(Nullable!(string))(json, "pathString", where);
-        value.languages = field!(string[])(json, "languages", where);
+        value.id = decodeField!(long)(json, "id", where);
+        value.keyword = decodeField!(string)(json, "keyword", where);
+        value.remoteId = decodeField!(Nullable!(string))(json, "remoteId", where);
+        value.parentId = decodeField!(long)(json, "parentId", where);
+        value.mainTagId = decodeField!(long)(json, "mainTagId", where);
+        value.depth = decodeField!(Nullable!(long))(json, "depth", where);
+        value.pathString = decodeField!(Nullable!(string))(json, "pathString", where);
+        value.languages = decodeField!(string[])(json, "languages", where);
         return value;
     }
 }
@@ -2077,14 +2077,14 @@ struct Version
     static Version fromJson(JSONValue json, string where = "Version")
     {
         Version value;
-        value.api = field!(long)(json, "api", where);
-        value.apiVersions = field!(long[])(json, "apiVersions", where);
-        value.openapi = field!(VersionOpenapi)(json, "openapi", where);
-        value.schemaHash = field!(string)(json, "schemaHash", where);
-        value.graphql = field!(VersionGraphql)(json, "graphql", where);
-        value.kernel = field!(string)(json, "kernel", where);
-        value.siteaccess = field!(string)(json, "siteaccess", where);
-        value.classes = field!(long)(json, "classes", where);
+        value.api = decodeField!(long)(json, "api", where);
+        value.apiVersions = decodeField!(long[])(json, "apiVersions", where);
+        value.openapi = decodeField!(VersionOpenapi)(json, "openapi", where);
+        value.schemaHash = decodeField!(string)(json, "schemaHash", where);
+        value.graphql = decodeField!(VersionGraphql)(json, "graphql", where);
+        value.kernel = decodeField!(string)(json, "kernel", where);
+        value.siteaccess = decodeField!(string)(json, "siteaccess", where);
+        value.classes = decodeField!(long)(json, "classes", where);
         return value;
     }
 }
@@ -2099,9 +2099,9 @@ struct VersionOpenapi
     static VersionOpenapi fromJson(JSONValue json, string where = "VersionOpenapi")
     {
         VersionOpenapi value;
-        value.version_ = field!(string)(json, "version", where);
-        value.url = field!(string)(json, "url", where);
-        value.hash = field!(string)(json, "hash", where);
+        value.version_ = decodeField!(string)(json, "version", where);
+        value.url = decodeField!(string)(json, "url", where);
+        value.hash = decodeField!(string)(json, "hash", where);
         return value;
     }
 }
@@ -2117,10 +2117,10 @@ struct VersionGraphql
     static VersionGraphql fromJson(JSONValue json, string where = "VersionGraphql")
     {
         VersionGraphql value;
-        value.enabled = field!(bool)(json, "enabled", where);
-        value.url = field!(string)(json, "url", where);
-        value.sdlUrl = field!(string)(json, "sdlUrl", where);
-        value.schemaHash = field!(Nullable!(string))(json, "schemaHash", where);
+        value.enabled = decodeField!(bool)(json, "enabled", where);
+        value.url = decodeField!(string)(json, "url", where);
+        value.sdlUrl = decodeField!(string)(json, "sdlUrl", where);
+        value.schemaHash = decodeField!(Nullable!(string))(json, "schemaHash", where);
         return value;
     }
 }
