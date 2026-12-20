@@ -19,22 +19,19 @@ regenerates the client and opens a pull request.
 DMD and LDC (current releases) are supported and tested on Linux, macOS and Windows. `std.net.curl` loads libcurl
 when the program runs: it is part of Linux distributions and macOS, and DMD and LDC ship it for Windows.
 
-From [code.dlang.org](https://code.dlang.org/packages/exponentialcms-client):
-
-```sh
-dub add exponentialcms-client
-```
-
-or straight from this repository, in `dub.json` (the commit of a tag `v<version>`, as its release notes give it):
+The package is not on code.dlang.org yet. Until it is, take it straight from this repository, in `dub.json`
+(the commit of the tag `v0.0.2`; for a later release, the commit of its tag):
 
 ```json
 "dependencies": {
     "exponentialcms-client": {
         "repository": "git+https://github.com/se7enxweb/exponentialcms-client-d.git",
-        "version": "<commit>"
+        "version": "def17532f127063f011f7487a33f25e88be0f08f"
     }
 }
 ```
+
+Once it is on [code.dlang.org](https://code.dlang.org/packages/exponentialcms-client): `dub add exponentialcms-client`.
 
 ## Use
 
