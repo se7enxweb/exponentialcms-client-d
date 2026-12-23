@@ -136,6 +136,8 @@ struct Request
     Pair[] query;
     /// `If-None-Match`.
     Nullable!string ifNoneMatch;
+    /// `If-Match`: the ETag a write is about; 412 when it changed since.
+    Nullable!string ifMatch;
     /// "GET", "POST", "PUT", "PATCH" or "DELETE".
     string method = "GET";
     /// The request body, JSON; null sends none.
@@ -240,6 +242,11 @@ final class Transport
         {
             checkHeaderValue(request.ifNoneMatch.get, "ifNoneMatch");
             http.addRequestHeader("If-None-Match", request.ifNoneMatch.get);
+        }
+        if (!request.ifMatch.isNull)
+        {
+            checkHeaderValue(request.ifMatch.get, "ifMatch");
+            http.addRequestHeader("If-Match", request.ifMatch.get);
         }
         if (authorization.length)
         {

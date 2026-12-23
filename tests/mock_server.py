@@ -60,12 +60,18 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if not self.expect(json.loads(body or b"null") == {"fromVersion": 3, "language": "eng-GB"}, f"body {body!r}"):
                 return
+            # the ETag the program read, as If-Match
+            if not self.expect(self.headers.get("If-Match") == '"c57-3"', f"If-Match: {self.headers.get('If-Match')}"):
+                return
             return self.send(200, json.dumps({
                 "objectId": 57, "version": 4, "status": "draft", "creatorId": 14, "mine": True,
                 "created": "2026-12-17T10:00:00+00:00", "modified": "2026-12-17T10:00:00+00:00",
                 "initialLanguage": "eng-GB", "languages": ["eng-GB"]}).encode())
         if path == "/editorial/objects/57/versions/4/publish":
             if not self.expect(body == b"", f"no body, got {body!r}"):
+                return
+            # no If-Match when the program gives none
+            if not self.expect(self.headers.get("If-Match") is None, f"no If-Match, got {self.headers.get('If-Match')}"):
                 return
             return self.send(200, json.dumps({"objectId": 57, "version": 4, "publishAt": None, "takeDownAt": None,
                                               "deferred": False, "status": "published"}).encode())

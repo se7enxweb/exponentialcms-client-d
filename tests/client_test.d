@@ -141,6 +141,7 @@ unittest
     payload.fromVersion = 3;
     payload.language = "eng-GB";
     params.payload = payload;
+    params.ifMatch = `"c57-3"`;
     auto draft = client.editorialDraftsCreate(57, params).value;
     assert(draft.version_ == 4);
     assert(draft.status == EditorialVersionStatus.draft);

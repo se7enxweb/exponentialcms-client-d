@@ -30,6 +30,9 @@ DOC_KEYS = {"description", "format", "minimum", "maximum", "deprecated", "exampl
             "pattern", "minLength", "maxLength", "minItems", "maxItems", "uniqueItems", "exclusiveMinimum",
             "exclusiveMaximum", "multipleOf", "readOnly", "writeOnly", "minProperties", "maxProperties"}
 METHODS = ("get", "post", "put", "patch", "delete")
+# The header parameters the transport sends, by name: the field of Request that carries each. If-None-Match makes a
+# read conditional (304 when the ETag is current), If-Match a write (412 when what it changes has changed since).
+HEADER_FIELDS = {"if-none-match": "ifNoneMatch", "if-match": "ifMatch"}
 D_KEYWORDS = {
     "abstract", "alias", "align", "asm", "assert", "auto", "body", "bool", "break", "byte", "case", "cast", "catch",
     "cdouble", "cent", "cfloat", "char", "class", "const", "continue", "creal", "dchar", "debug", "default",
@@ -311,7 +314,7 @@ class Contract:
             fail(f"{where}: a parameter of type {kind} is not known")
         if param["in"] not in ("path", "query", "header"):
             fail(f"{where}: a parameter in {param['in']} is not known")
-        if param["in"] == "header" and param["name"].lower() != "if-none-match":
+        if param["in"] == "header" and param["name"].lower() not in HEADER_FIELDS:
             fail(f"{where}: the header parameter {param['name']} is not known")
         return {
             "name": param["name"],
@@ -568,7 +571,7 @@ def render_client(contract, operations):
                 body.append(f"    {line}")
         for p in op["params"]:
             if p["in"] == "header":
-                body.append(f"request.ifNoneMatch = params.{p['field']};")
+                body.append(f"request.{HEADER_FIELDS[p['name'].lower()]} = params.{p['field']};")
         if any(p["in"] == "query" and p["name"] == "lang" for p in op["params"]):
             body.append("request.acceptsLanguage = true;")
         if any(p["in"] == "query" and p["name"] == "imageAliases" for p in op["params"]):
