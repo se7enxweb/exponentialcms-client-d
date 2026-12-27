@@ -75,7 +75,13 @@ unittest
     assert(image.focalPoint.get.x == 50);
     auto related = fieldAs!(ContentReference[])(first, "related").get;
     assert(related[0].mainLocationId.get == 62);
-    assert(fieldAs!RichText(first, "intro").get.text.get == "Hi");
+    auto intro = fieldAs!RichText(first, "intro").get;
+    assert(intro.text.get == "Hi");
+    assert(intro.customTags[0].name == "factbox");
+    assert(intro.customTags[0].attributes[0].value.get == "Facts");
+    assert(intro.customTags[0].children[0].name == "note");
+    assert(intro.customTags[0].children[0].tag.isNull);
+    assert(intro.customTags[0].children[0].text.get == "Nested");
     assert(fieldAs!Image(first, "empty").isNull);
     assert(fieldAs!Image(first, "missing").isNull);
 }
